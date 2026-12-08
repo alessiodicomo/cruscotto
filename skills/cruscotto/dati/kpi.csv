@@ -1,0 +1,27 @@
+gestionale,kpi,formula,perche,grafico,riferimento
+Magazzino,Articoli sotto scorta,conteggio articoli con giacenza <= scorta minima,Dice che cosa ordinare oggi,elenco con quantità mancante,numero e lista cliccabile
+Magazzino,Valore di magazzino,somma(giacenza × costo medio ponderato),Capitale fermo sugli scaffali,numero con andamento mensile,stesso mese anno precedente
+Magazzino,Rotazione,costo del venduto / giacenza media del periodo,Quante volte il magazzino si rinnova: bassa = merce ferma,barre per categoria,media della categoria
+Magazzino,Giorni di copertura,giacenza / consumo medio giornaliero,Quanti giorni dura la scorta,barre orizzontali ordinate,soglia del tempo di riordino del fornitore
+Magazzino,Articoli fermi,articoli senza movimenti da N giorni,Merce da svendere o restituire,elenco ordinato per valore,N = 90 giorni
+Ordini,Ordini da evadere,conteggio ordini in stato confermato o in preparazione,Il lavoro di oggi,numero e coda per data di consegna,ieri alla stessa ora
+Ordini,Ordini in ritardo,ordini con data promessa < oggi e non spediti,I clienti da avvisare,elenco in rosso con giorni di ritardo,zero è l'obiettivo
+Ordini,Tempo medio di evasione,media(data spedizione − data conferma),Promessa realistica ai clienti,linea settimanale,obiettivo dichiarato
+Ordini,Valore medio ordine,fatturato / numero ordini,Effetto di prezzi e promozioni,linea mensile,stesso mese anno precedente
+Ordini,Tasso di reso,resi / ordini spediti,Qualità di prodotto e descrizioni,barre per prodotto,media del catalogo
+Vendite,Fatturato del mese,somma imponibile fatture emesse nel mese,La domanda del titolare,numero con progressivo e linea cumulata,stesso mese anno precedente
+Vendite,Incassi attesi,scadenze clienti nei prossimi 30 giorni,Pianificare la cassa,barre per settimana,uscite previste nello stesso periodo
+Vendite,Crediti scaduti,fatture non pagate oltre la scadenza,Chi sollecitare,elenco per giorni di ritardo,totale del mese prima
+Officina,Veicoli in lavorazione,conteggio commesse aperte,Carico del giorno,colonne per stato (kanban),posti ponte disponibili
+Officina,Ore fatturate su ore presenza,ore fatturate / ore lavorate,Efficienza dell'officina,linea settimanale,obiettivo 85%
+Officina,Preventivi in attesa,preventivi inviati senza risposta,Clienti da richiamare,elenco per data,preventivi accettati del mese
+Ristorazione,Coperti,coperti serviti per servizio,Riempimento della sala,barre pranzo/cena per giorno,stesso giorno settimana precedente
+Ristorazione,Scontrino medio,incasso / coperti,Effetto di menù e vini,linea settimanale,mese precedente
+Ristorazione,Food cost,costo materie prime / ricavi cucina,Margine dei piatti,barre per piatto,soglia 28-35%
+Ospitalità,Tasso di occupazione,notti vendute / notti disponibili,Riempimento,calendario a colori,stesso mese anno precedente
+Ospitalità,ADR,ricavo camere / notti vendute,Prezzo medio,linea mensile,concorrenti se disponibili
+Ospitalità,RevPAR,ricavo camere / notti disponibili,Unisce occupazione e prezzo,linea mensile,stesso mese anno precedente
+Studio professionale,Pratiche aperte per scadenza,pratiche con scadenza nei prossimi 30 giorni,Nessuna scadenza persa,elenco per data,zero scadute
+Studio professionale,Ore non fatturate,ore registrate senza fattura,Lavoro fatto e non incassato,numero per cliente,mese precedente
+Lead e CRM,Contatti da richiamare oggi,promemoria con data <= oggi,La lista del giorno,elenco ordinato per priorità,ieri
+Lead e CRM,Tasso di conversione,clienti acquisiti / contatti del periodo,Efficacia della vendita,imbuto per fase,trimestre precedente

@@ -1,0 +1,399 @@
+{
+ "titolo": "Ordini clienti",
+ "sottotitolo": "Dicembre 2026 · dati di fantasia",
+ "entita": "ordine",
+ "entita_plurale": "ordini",
+ "azione_dettaglio": "Avanza stato",
+ "campi": [
+  {
+   "nome": "numero",
+   "etichetta": "Numero",
+   "tipo": "testo",
+   "identita": true
+  },
+  {
+   "nome": "cliente",
+   "etichetta": "Cliente",
+   "tipo": "testo"
+  },
+  {
+   "nome": "stato",
+   "etichetta": "Stato",
+   "tipo": "stato",
+   "flusso": "Ordine cliente",
+   "filtro": true
+  },
+  {
+   "nome": "righe",
+   "etichetta": "Righe",
+   "tipo": "intero"
+  },
+  {
+   "nome": "totale",
+   "etichetta": "Totale",
+   "tipo": "euro"
+  },
+  {
+   "nome": "consegna",
+   "etichetta": "Consegna promessa",
+   "tipo": "data"
+  },
+  {
+   "nome": "agente",
+   "etichetta": "Preso da",
+   "tipo": "scelta",
+   "filtro": true
+  }
+ ],
+ "kpi": [
+  {
+   "etichetta": "Da evadere",
+   "tipo": "conta",
+   "formato": "intero",
+   "filtro": {
+    "campo": "stato",
+    "in": [
+     "Confermato",
+     "In preparazione"
+    ]
+   }
+  },
+  {
+   "etichetta": "In ritardo",
+   "tipo": "conta_evidenza",
+   "formato": "intero"
+  },
+  {
+   "etichetta": "Sospesi",
+   "tipo": "conta",
+   "formato": "intero",
+   "filtro": {
+    "campo": "stato",
+    "in": [
+     "Sospeso"
+    ]
+   }
+  },
+  {
+   "etichetta": "Valore da evadere",
+   "tipo": "somma",
+   "campi": [
+    "totale"
+   ],
+   "formato": "euro",
+   "filtro": {
+    "campo": "stato",
+    "in": [
+     "Confermato",
+     "In preparazione",
+     "Pronto"
+    ]
+   }
+  }
+ ],
+ "righe": [
+  {
+   "numero": "OC-2026/412",
+   "cliente": "Edilnova srl",
+   "stato": "Confermato",
+   "righe": 7,
+   "totale": 1300.7,
+   "consegna": "2026-12-20",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/413",
+   "cliente": "Agriturismo Il Poggio",
+   "stato": "Confermato",
+   "righe": 12,
+   "totale": 2067.44,
+   "consegna": "2026-12-20",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/414",
+   "cliente": "Edilnova srl",
+   "stato": "Spedito",
+   "righe": 14,
+   "totale": 1880.29,
+   "consegna": "2026-12-22",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/415",
+   "cliente": "Officina Neri",
+   "stato": "Pronto",
+   "righe": 7,
+   "totale": 968.91,
+   "consegna": "2026-12-16",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/416",
+   "cliente": "Officina Neri",
+   "stato": "Bozza",
+   "righe": 4,
+   "totale": 197.08,
+   "consegna": "2026-12-07",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/417",
+   "cliente": "Impianti Gialli snc",
+   "stato": "Confermato",
+   "righe": 6,
+   "totale": 1456.92,
+   "consegna": "2026-12-04",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/418",
+   "cliente": "Falegnameria Conti",
+   "stato": "Confermato",
+   "righe": 9,
+   "totale": 277.66,
+   "consegna": "2026-12-12",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/419",
+   "cliente": "Edilnova srl",
+   "stato": "Confermato",
+   "righe": 14,
+   "totale": 529.18,
+   "consegna": "2026-12-13",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/420",
+   "cliente": "Bar Centrale",
+   "stato": "Sospeso",
+   "righe": 10,
+   "totale": 898.15,
+   "consegna": "2026-12-04",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/421",
+   "cliente": "Scuola Materna Arcobaleno",
+   "stato": "Spedito",
+   "righe": 8,
+   "totale": 1180.82,
+   "consegna": "2026-12-03",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/422",
+   "cliente": "Studio Tecnico Verdi",
+   "stato": "Annullato",
+   "righe": 6,
+   "totale": 1786.71,
+   "consegna": "2026-12-16",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/423",
+   "cliente": "Impianti Gialli snc",
+   "stato": "Consegnato",
+   "righe": 1,
+   "totale": 522.72,
+   "consegna": "2026-12-17",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/424",
+   "cliente": "Impianti Gialli snc",
+   "stato": "Annullato",
+   "righe": 9,
+   "totale": 2197.21,
+   "consegna": "2026-12-17",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/425",
+   "cliente": "Studio Tecnico Verdi",
+   "stato": "Annullato",
+   "righe": 14,
+   "totale": 654.75,
+   "consegna": "2026-12-12",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/426",
+   "cliente": "Agriturismo Il Poggio",
+   "stato": "Reso",
+   "righe": 4,
+   "totale": 1295.98,
+   "consegna": "2026-12-17",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/427",
+   "cliente": "Condominio Le Querce",
+   "stato": "Consegnato",
+   "righe": 13,
+   "totale": 1900.2,
+   "consegna": "2026-12-07",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/428",
+   "cliente": "Officina Neri",
+   "stato": "Annullato",
+   "righe": 13,
+   "totale": 573.56,
+   "consegna": "2026-12-17",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/429",
+   "cliente": "Agriturismo Il Poggio",
+   "stato": "Annullato",
+   "righe": 1,
+   "totale": 2375.44,
+   "consegna": "2026-12-09",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/430",
+   "cliente": "Bar Centrale",
+   "stato": "In preparazione",
+   "righe": 12,
+   "totale": 1467.34,
+   "consegna": "2026-12-12",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/431",
+   "cliente": "Agriturismo Il Poggio",
+   "stato": "Sospeso",
+   "righe": 2,
+   "totale": 558.73,
+   "consegna": "2026-12-08",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/432",
+   "cliente": "Condominio Le Querce",
+   "stato": "Sospeso",
+   "righe": 4,
+   "totale": 1178.03,
+   "consegna": "2026-12-20",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/433",
+   "cliente": "Scuola Materna Arcobaleno",
+   "stato": "Fatturato",
+   "righe": 6,
+   "totale": 1926.76,
+   "consegna": "2026-12-03",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/434",
+   "cliente": "Studio Tecnico Verdi",
+   "stato": "Pronto",
+   "righe": 13,
+   "totale": 1718.55,
+   "consegna": "2026-12-07",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/435",
+   "cliente": "Impianti Gialli snc",
+   "stato": "Pronto",
+   "righe": 13,
+   "totale": 1539.86,
+   "consegna": "2026-12-03",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/436",
+   "cliente": "Officina Neri",
+   "stato": "Spedito",
+   "righe": 7,
+   "totale": 1793.8,
+   "consegna": "2026-12-03",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/437",
+   "cliente": "Impianti Gialli snc",
+   "stato": "Confermato",
+   "righe": 3,
+   "totale": 103.07,
+   "consegna": "2026-12-19",
+   "agente": "Marco"
+  },
+  {
+   "numero": "OC-2026/438",
+   "cliente": "Impianti Gialli snc",
+   "stato": "Consegnato",
+   "righe": 14,
+   "totale": 1445.45,
+   "consegna": "2026-12-16",
+   "agente": "Sara"
+  },
+  {
+   "numero": "OC-2026/439",
+   "cliente": "Agriturismo Il Poggio",
+   "stato": "Confermato",
+   "righe": 9,
+   "totale": 1333.05,
+   "consegna": "2026-12-01",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/440",
+   "cliente": "Studio Tecnico Verdi",
+   "stato": "Consegnato",
+   "righe": 12,
+   "totale": 2243.22,
+   "consegna": "2026-12-14",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/441",
+   "cliente": "Condominio Le Querce",
+   "stato": "Bozza",
+   "righe": 5,
+   "totale": 540.59,
+   "consegna": "2026-12-17",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/442",
+   "cliente": "Falegnameria Conti",
+   "stato": "Sospeso",
+   "righe": 5,
+   "totale": 1323.76,
+   "consegna": "2026-12-05",
+   "agente": "Banco"
+  },
+  {
+   "numero": "OC-2026/443",
+   "cliente": "Agriturismo Il Poggio",
+   "stato": "Spedito",
+   "righe": 11,
+   "totale": 1415.87,
+   "consegna": "2026-12-17",
+   "agente": "Marco"
+  }
+ ],
+ "oggi": "2026-12-08",
+ "evidenza": {
+  "campo": "consegna",
+  "prima_di_oggi": true,
+  "solo_se": {
+   "campo": "stato",
+   "in": [
+    "Confermato",
+    "In preparazione",
+    "Sospeso",
+    "Pronto"
+   ]
+  },
+  "etichetta": "In ritardo"
+ }
+}

@@ -1,0 +1,31 @@
+flusso,stato,tono,significato,azioni,successivi
+Ordine cliente,Bozza,neutro,In preparazione e non ancora inviato,Modifica; Conferma; Elimina,Confermato
+Ordine cliente,Confermato,informazione,Accettato e da preparare,Prepara; Annulla,In preparazione; Annullato
+Ordine cliente,In preparazione,informazione,Si stanno prelevando gli articoli,Segna pronto; Segnala mancanza,Pronto; Sospeso
+Ordine cliente,Sospeso,attenzione,Manca qualcosa: serve una decisione,Riprendi; Annulla,In preparazione; Annullato
+Ordine cliente,Pronto,informazione,Imballato e in attesa del corriere o del ritiro,Spedisci; Consegna al banco,Spedito; Consegnato
+Ordine cliente,Spedito,informazione,Affidato al corriere,Segna consegnato; Apri reso,Consegnato; Reso
+Ordine cliente,Consegnato,successo,Arrivato al cliente,Emetti fattura; Apri reso,Fatturato; Reso
+Ordine cliente,Fatturato,successo,Fattura emessa,Registra incasso,Chiuso
+Ordine cliente,Annullato,neutro,Non verrà evaso,Duplica,
+Ordine cliente,Reso,attenzione,Merce tornata o in rientro,Rimetti a magazzino; Emetti nota di credito,Chiuso
+Ordine cliente,Chiuso,successo,Pagato e archiviato,Duplica,
+Preventivo,Bozza,neutro,In scrittura,Invia; Elimina,Inviato
+Preventivo,Inviato,informazione,Il cliente deve rispondere,Sollecita; Segna accettato; Segna rifiutato,Accettato; Rifiutato; Scaduto
+Preventivo,Accettato,successo,Si può procedere,Crea ordine,
+Preventivo,Rifiutato,neutro,Il cliente non procede,Registra motivo; Duplica,
+Preventivo,Scaduto,attenzione,Validità superata senza risposta,Rinnova; Archivia,Inviato
+Fattura,Da emettere,neutro,Pronta ma non inviata allo SDI,Emetti,Inviata allo SDI
+Fattura,Inviata allo SDI,informazione,In attesa dell'esito,Aggiorna esito,Consegnata; Scartata
+Fattura,Scartata,errore,Lo SDI l'ha rifiutata: va corretta e reinviata entro 5 giorni,Correggi e reinvia,Inviata allo SDI
+Fattura,Consegnata,informazione,Il cliente l'ha ricevuta,Registra incasso; Sollecita,Pagata; Scaduta
+Fattura,Scaduta,errore,Non pagata oltre la scadenza,Sollecita; Registra incasso,Pagata
+Fattura,Pagata,successo,Incassata,,
+Riparazione,Accettata,informazione,Veicolo o oggetto ricevuto,Diagnosi,In diagnosi
+Riparazione,In diagnosi,informazione,Si capisce che cosa fare,Prepara preventivo,Attesa approvazione
+Riparazione,Attesa approvazione,attenzione,Serve l'ok del cliente,Sollecita; Segna approvato,In lavorazione; Restituita senza lavori
+Riparazione,Attesa ricambi,attenzione,Lavori fermi per un pezzo,Segna arrivato,In lavorazione
+Riparazione,In lavorazione,informazione,Lavori in corso,Segna pronta; Segnala problema; Ordina ricambio,Pronta; Attesa approvazione; Attesa ricambi
+Riparazione,Pronta,successo,Da ritirare,Avvisa cliente; Consegna,Consegnata
+Riparazione,Consegnata,successo,Ritirata e pagata,,
+Riparazione,Restituita senza lavori,neutro,Il cliente non ha approvato il preventivo,Registra motivo,

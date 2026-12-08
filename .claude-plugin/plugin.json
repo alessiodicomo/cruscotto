@@ -1,0 +1,10 @@
+{
+  "name": "cruscotto",
+  "version": "1.0.0",
+  "description": "Interfacce per i gestionali su misura delle PMI italiane: componenti, numeri chiave, flussi di stato, formati italiani, prototipi navigabili.",
+  "author": { "name": "Alessio Di Como", "url": "https://github.com/alessiodicomo" },
+  "homepage": "https://github.com/alessiodicomo/cruscotto",
+  "repository": "https://github.com/alessiodicomo/cruscotto",
+  "license": "MIT",
+  "keywords": ["gestionale", "dashboard", "magazzino", "italiano"]
+}

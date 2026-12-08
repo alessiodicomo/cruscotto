@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "cruscotto",
+  "description": "Interfacce per i gestionali su misura delle PMI italiane.",
+  "owner": { "name": "Alessio Di Como", "url": "https://github.com/alessiodicomo" },
+  "plugins": [
+    {
+      "name": "cruscotto",
+      "source": "./",
+      "description": "Gestionali, magazzino, ordini e dashboard: componenti, numeri chiave con formule, flussi di stato, formati italiani e un generatore di prototipi navigabili.",
+      "version": "1.0.0",
+      "author": { "name": "Alessio Di Como" },
+      "keywords": ["gestionale", "dashboard", "magazzino", "ordini", "admin", "ui", "italiano"],
+      "category": "design",
+      "strict": false
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+ "titolo": "Magazzino",
+ "sottotitolo": "Ferramenta di esempio · dati di fantasia",
+ "entita": "articolo",
+ "entita_plurale": "articoli",
+ "azione_dettaglio": "Registra movimento",
+ "campi": [
+  {
+   "nome": "codice",
+   "etichetta": "Codice",
+   "tipo": "testo",
+   "identita": true
+  },
+  {
+   "nome": "descrizione",
+   "etichetta": "Descrizione",
+   "tipo": "testo"
+  },
+  {
+   "nome": "categoria",
+   "etichetta": "Categoria",
+   "tipo": "scelta",
+   "filtro": true
+  },
+  {
+   "nome": "fornitore",
+   "etichetta": "Fornitore",
+   "tipo": "scelta",
+   "filtro": true
+  },
+  {
+   "nome": "giacenza",
+   "etichetta": "Giacenza",
+   "tipo": "intero"
+  },
+  {
+   "nome": "scorta_min",
+   "etichetta": "Scorta minima",
+   "tipo": "intero"
+  },
+  {
+   "nome": "costo",
+   "etichetta": "Costo medio",
+   "tipo": "euro"
+  },
+  {
+   "nome": "ultimo_movimento",
+   "etichetta": "Ultimo movimento",
+   "tipo": "data"
+  }
+ ],
+ "evidenza": {
+  "campo": "giacenza",
+  "minore_o_uguale": "scorta_min",
+  "etichetta": "Sotto scorta"
+ },
+ "kpi": [
+  {
+   "etichetta": "Articoli",
+   "tipo": "conta",
+   "formato": "intero"
+  },
+  {
+   "etichetta": "Sotto scorta",
+   "tipo": "conta_evidenza",
+   "formato": "intero"
+  },
+  {
+   "etichetta": "Valore di magazzino",
+   "tipo": "somma_prodotto",
+   "campi": [
+    "giacenza",
+    "costo"
+   ],
+   "formato": "euro"
+  }
+ ],
+ "righe": [
+  {
+   "codice": "ART-1001",
+   "descrizione": "Viti autofilettanti 4x30 (conf. 200)",
+   "categoria": "Ferramenta",
+   "fornitore": "IdroSud",
+   "giacenza": 20,
+   "scorta_min": 10,
+   "costo": 4.2,
+   "ultimo_movimento": "2026-09-03"
+  },
+  {
+   "codice": "ART-1002",
+   "descrizione": "Tasselli nylon 8 mm (conf. 100)",
+   "categoria": "Ferramenta",
+   "fornitore": "Elettro Centro",
+   "giacenza": 90,
+   "scorta_min": 30,
+   "costo": 3.1,
+   "ultimo_movimento": "2026-09-17"
+  },
+  {
+   "codice": "ART-1003",
+   "descrizione": "Silicone neutro trasparente 280 ml",
+   "categoria": "Edilizia",
+   "fornitore": "Rossi Forniture",
+   "giacenza": 60,
+   "scorta_min": 10,
+   "costo": 3.9,
+   "ultimo_movimento": "2026-12-14"
+  },
+  {
+   "codice": "ART-1004",
+   "descrizione": "Nastro americano 50 m",
+   "categoria": "Consumo",
+   "fornitore": "Rossi Forniture",
+   "giacenza": 15,
+   "scorta_min": 5,
+   "costo": 4.6,
+   "ultimo_movimento": "2026-12-02"
+  },
+  {
+   "codice": "ART-1005",
+   "descrizione": "Guanti nitrile L (conf. 100)",
+   "categoria": "Antinfortunistica",
+   "fornitore": "Bianchi & C.",
+   "giacenza": 90,
+   "scorta_min": 30,
+   "costo": 7.8,
+   "ultimo_movimento": "2026-09-19"
+  },
+  {
+   "codice": "ART-1006",
+   "descrizione": "Disco taglio inox 115 mm",
+   "categoria": "Utensili",
+   "fornitore": "Rossi Forniture",
+   "giacenza": 90,
+   "scorta_min": 30,
+   "costo": 1.4,
+   "ultimo_movimento": "2026-10-02"
+  },
+  {
+   "codice": "ART-1007",
+   "descrizione": "Punta HSS 6 mm",
+   "categoria": "Utensili",
+   "fornitore": "Elettro Centro",
+   "giacenza": 30,
+   "scorta_min": 30,
+   "costo": 0.9,
+   "ultimo_movimento": "2026-12-05"
+  },
+  {
+   "codice": "ART-1008",
+   "descrizione": "Cavo FG16 3x2,5 (m)",
+   "categoria": "Elettrico",
+   "fornitore": "Colorificio Nord",
+   "giacenza": 90,
+   "scorta_min": 30,
+   "costo": 1.85,
+   "ultimo_movimento": "2026-11-18"
+  },
+  {
+   "codice": "ART-1009",
+   "descrizione": "Morsetti a leva 3 poli (conf. 50)",
+   "categoria": "Elettrico",
+   "fornitore": "Rossi Forniture",
+   "giacenza": 150,
+   "scorta_min": 50,
+   "costo": 11.5,
+   "ultimo_movimento": "2026-10-12"
+  },
+  {
+   "codice": "ART-1010",
+   "descrizione": "Raccordo ottone 1/2\" F-F",
+   "categoria": "Idraulica",
+   "fornitore": "Rossi Forniture",
+   "giacenza": 20,
+   "scorta_min": 5,
+   "costo": 2.3,
+   "ultimo_movimento": "2026-09-20"
+  },
+  {
+   "codice": "ART-1011",
+   "descrizione": "Teflon 12 m",
+   "categoria": "Idraulica",
+   "fornitore": "Colorificio Nord",
+   "giacenza": 8,
+   "scorta_min": 10,
+   "costo": 0.6,
+   "ultimo_movimento": "2026-12-25"
+  },
+  {
+   "codice": "ART-1012",
+   "descrizione": "Valvola a sfera 3/4\"",
+   "categoria": "Idraulica",
+   "fornitore": "Colorificio Nord",
+   "giacenza": 20,
+   "scorta_min": 10,
+   "costo": 6.4,
+   "ultimo_movimento": "2026-12-12"
+  },
+  {
+   "codice": "ART-1013",
+   "descrizione": "Pittura murale bianca 14 l",
+   "categoria": "Vernici",
+   "fornitore": "Bianchi & C.",
+   "giacenza": 8,
+   "scorta_min": 10,
+   "costo": 24.0,
+   "ultimo_movimento": "2026-10-03"
+  },
+  {
+   "codice": "ART-1014",
+   "descrizione": "Rullo antigoccia 23 cm",
+   "categoria": "Vernici",
+   "fornitore": "Colorificio Nord",
+   "giacenza": 120,
+   "scorta_min": 30,
+   "costo": 3.2,
+   "ultimo_movimento": "2026-12-11"
+  },
+  {
+   "codice": "ART-1015",
+   "descrizione": "Mascherina FFP2 (conf. 20)",
+   "categoria": "Antinfortunistica",
+   "fornitore": "Elettro Centro",
+   "giacenza": 150,
+   "scorta_min": 50,
+   "costo": 5.5,
+   "ultimo_movimento": "2026-09-04"
+  },
+  {
+   "codice": "ART-1016",
+   "descrizione": "Occhiali protettivi",
+   "categoria": "Antinfortunistica",
+   "fornitore": "Bianchi & C.",
+   "giacenza": 28,
+   "scorta_min": 30,
+   "costo": 2.7,
+   "ultimo_movimento": "2026-11-05"
+  },
+  {
+   "codice": "ART-1017",
+   "descrizione": "Lampadina LED E27 9W",
+   "categoria": "Elettrico",
+   "fornitore": "Rossi Forniture",
+   "giacenza": 120,
+   "scorta_min": 20,
+   "costo": 1.6,
+   "ultimo_movimento": "2026-09-25"
+  },
+  {
+   "codice": "ART-1018",
+   "descrizione": "Prolunga 10 m 3 prese",
+   "categoria": "Elettrico",
+   "fornitore": "Elettro Centro",
+   "giacenza": 180,
+   "scorta_min": 30,
+   "costo": 8.9,
+   "ultimo_movimento": "2026-11-23"
+  },
+  {
+   "codice": "ART-1019",
+   "descrizione": "Colla vinilica 1 kg",
+   "categoria": "Edilizia",
+   "fornitore": "IdroSud",
+   "giacenza": 30,
+   "scorta_min": 10,
+   "costo": 3.4,
+   "ultimo_movimento": "2026-12-03"
+  },
+  {
+   "codice": "ART-1020",
+   "descrizione": "Stucco in polvere 5 kg",
+   "categoria": "Edilizia",
+   "fornitore": "IdroSud",
+   "giacenza": 15,
+   "scorta_min": 5,
+   "costo": 5.1,
+   "ultimo_movimento": "2026-09-02"
+  },
+  {
+   "codice": "ART-1021",
+   "descrizione": "Chiave inglese 250 mm",
+   "categoria": "Utensili",
+   "fornitore": "Colorificio Nord",
+   "giacenza": 50,
+   "scorta_min": 50,
+   "costo": 9.8,
+   "ultimo_movimento": "2026-12-10"
+  },
+  {
+   "codice": "ART-1022",
+   "descrizione": "Metro a nastro 5 m",
+   "categoria": "Utensili",
+   "fornitore": "Elettro Centro",
+   "giacenza": 0,
+   "scorta_min": 50,
+   "costo": 3.6,
+   "ultimo_movimento": "2026-09-15"
+  },
+  {
+   "codice": "ART-1023",
+   "descrizione": "Lucchetto ottone 40 mm",
+   "categoria": "Ferramenta",
+   "fornitore": "Colorificio Nord",
+   "giacenza": 30,
+   "scorta_min": 10,
+   "costo": 4.9,
+   "ultimo_movimento": "2026-09-16"
+  },
+  {
+   "codice": "ART-1024",
+   "descrizione": "Cerniera inox 100 mm (conf. 2)",
+   "categoria": "Ferramenta",
+   "fornitore": "Elettro Centro",
+   "giacenza": 3,
+   "scorta_min": 5,
+   "costo": 3.3,
+   "ultimo_movimento": "2026-10-24"
+  },
+  {
+   "codice": "ART-1025",
+   "descrizione": "Fascette nylon 200 mm (conf. 100)",
+   "categoria": "Elettrico",
+   "fornitore": "IdroSud",
+   "giacenza": 10,
+   "scorta_min": 10,
+   "costo": 1.9,
+   "ultimo_movimento": "2026-12-03"
+  },
+  {
+   "codice": "ART-1026",
+   "descrizione": "Tubo multistrato 16 mm (m)",
+   "categoria": "Idraulica",
+   "fornitore": "IdroSud",
+   "giacenza": 20,
+   "scorta_min": 10,
+   "costo": 1.25,
+   "ultimo_movimento": "2026-11-05"
+  },
+  {
+   "codice": "ART-1027",
+   "descrizione": "Scotch carta 50 mm",
+   "categoria": "Vernici",
+   "fornitore": "Elettro Centro",
+   "giacenza": 0,
+   "scorta_min": 20,
+   "costo": 1.1,
+   "ultimo_movimento": "2026-12-12"
+  },
+  {
+   "codice": "ART-1028",
+   "descrizione": "Diluente nitro 1 l",
+   "categoria": "Vernici",
+   "fornitore": "Bianchi & C.",
+   "giacenza": 150,
+   "scorta_min": 50,
+   "costo": 3.0,
+   "ultimo_movimento": "2026-10-03"
+  },
+  {
+   "codice": "ART-1029",
+   "descrizione": "Scarpe antinfortunistiche S3 n. 42",
+   "categoria": "Antinfortunistica",
+   "fornitore": "Bianchi & C.",
+   "giacenza": 20,
+   "scorta_min": 10,
+   "costo": 31.0,
+   "ultimo_movimento": "2026-10-01"
+  },
+  {
+   "codice": "ART-1030",
+   "descrizione": "Batteria 18V 4Ah",
+   "categoria": "Utensili",
+   "fornitore": "Bianchi & C.",
+   "giacenza": 80,
+   "scorta_min": 20,
+   "costo": 38.0,
+   "ultimo_movimento": "2026-11-10"
+  }
+ ]
+}

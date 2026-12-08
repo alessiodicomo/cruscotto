@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordini clienti · prototipo</title>
+<style>
+:root{--sfondo:#F6F7F8;--superficie:#FFFFFF;--superficie-2:#EEF0F2;--bordo:#1A1F2414;--bordo-forte:#1A1F2429;--testo:#1A1F24;--testo-2:#545D66;--accento:#1D5FA8;--su-accento:#FFFFFF;
+--neutro:#EEF0F2;--neutro-t:#3F4850;--informazione:#E6EFFA;--informazione-t:#1D4F8A;--successo:#E5F3EA;--successo-t:#1F6B3A;--attenzione:#FBF0DC;--attenzione-t:#8A5A0B;--errore:#FBE7E5;--errore-t:#A12A1D}
+.scuro{--sfondo:#121416;--superficie:#1A1D20;--superficie-2:#23272B;--bordo:#FFFFFF14;--bordo-forte:#FFFFFF24;--testo:#E8EAEC;--testo-2:#9AA3AB;--accento:#7DB3F0;--su-accento:#0E1A27;
+--neutro:#2A2F34;--neutro-t:#C4CBD1;--informazione:#1B2C40;--informazione-t:#9CC4F2;--successo:#183223;--successo-t:#8FD3A6;--attenzione:#3A2C12;--attenzione-t:#EBC17A;--errore:#3D1D19;--errore-t:#F1A197}
+*{box-sizing:border-box}body{margin:0;background:var(--sfondo);color:var(--testo);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accento);outline-offset:2px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px 32px 16px}
+h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}.sotto{color:var(--testo-2);margin:4px 0 0}
+.btn{height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--bordo-forte);background:var(--superficie);cursor:pointer;font-weight:500}
+.btn.primario{background:var(--accento);color:var(--su-accento);border-color:transparent}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:0 32px 16px}
+.kpi button{all:unset;cursor:pointer;background:var(--superficie);border:1px solid var(--bordo);border-radius:8px;padding:14px 16px;display:block}
+.kpi button:focus-visible{outline:2px solid var(--accento)}
+.kpi .e{color:var(--testo-2);font-size:13px}.kpi .v{font-size:24px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 32px 12px}
+.barra input[type=search]{height:36px;width:280px;max-width:100%;padding:0 12px;border-radius:6px;border:1px solid var(--bordo-forte);background:var(--superficie)}
+.barra select{height:36px;padding:0 8px;border-radius:6px;border:1px solid var(--bordo-forte);background:var(--superficie)}
+.conta{color:var(--testo-2);margin-left:auto;font-variant-numeric:tabular-nums}
+.attivo{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 6px 0 10px;border-radius:999px;background:var(--superficie-2);font-size:13px}
+.attivo button{all:unset;cursor:pointer;width:20px;height:20px;display:grid;place-items:center;border-radius:999px}
+.contenitore{margin:0 32px 32px;background:var(--superficie);border:1px solid var(--bordo);border-radius:8px;overflow:auto;max-height:calc(100vh - 260px)}
+table{border-collapse:collapse;width:100%}th,td{padding:0 12px;height:40px;text-align:left;border-bottom:1px solid var(--bordo);white-space:nowrap}
+th{position:sticky;top:0;background:var(--superficie);font-weight:500;color:var(--testo-2);font-size:13px;z-index:1}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}th button:focus-visible{outline:2px solid var(--accento)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--superficie-2)}tbody tr[aria-selected=true]{background:var(--informazione)}
+td a{color:var(--testo);font-weight:500;text-decoration:none}
+.st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500}
+.ev{color:var(--errore-t);font-weight:600}
+.vuoto{padding:48px;text-align:center;color:var(--testo-2)}
+aside{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:var(--superficie);border-left:1px solid var(--bordo-forte);box-shadow:0 8px 32px #0000001f;transform:translateX(100%);transition:transform .2s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;z-index:5}
+aside.aperto{transform:none}
+aside header{padding:20px 24px;border-bottom:1px solid var(--bordo);align-items:center}
+aside dl{margin:0;padding:16px 24px;overflow:auto;display:grid;grid-template-columns:140px 1fr;gap:12px 16px}
+aside dt{color:var(--testo-2)}aside dd{margin:0;font-variant-numeric:tabular-nums}
+aside footer{margin-top:auto;padding:16px 24px;border-top:1px solid var(--bordo);display:flex;gap:8px;justify-content:flex-end}
+.nota{color:var(--testo-2);font-size:12px;padding:0 32px 24px}
+@media (max-width:720px){header,.barra,.kpi{padding-left:16px;padding-right:16px}.contenitore{margin:0 16px 24px}}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style></head>
+<body class="scuro">
+<header><div><h1>Ordini clienti</h1><p class="sotto">Dicembre 2026 · dati di fantasia</p></div>
+<div style="display:flex;gap:8px"><button class="btn" id="esporta" type="button">Esporta CSV</button><button class="btn primario" type="button" id="nuovo">Nuovo ordine</button></div></header>
+<section class="kpi" id="kpi" aria-label="Numeri chiave"></section>
+<div class="barra" role="search"><input type="search" id="cerca" placeholder="Cerca" aria-label="Cerca (tasto /)"><span id="filtri"></span><span id="attivi"></span><span class="conta" id="conta" aria-live="polite"></span></div>
+<div class="contenitore"><table><thead><tr id="intestazione"></tr></thead><tbody id="corpo"></tbody></table><div class="vuoto" id="vuoto" hidden></div></div>
+<p class="nota">Prototipo con dati di esempio · tasti: / cerca · J/K scorri · Invio apre · Esc chiude</p>
+<aside id="pannello" aria-label="Dettaglio" aria-hidden="true"><header><h2 id="ptitolo" style="font-size:18px;margin:0;font-weight:600"></h2><button class="btn" id="chiudi" type="button">Chiudi</button></header><dl id="pdati"></dl><footer><button class="btn" type="button">Modifica</button><button class="btn primario" type="button" id="pazione"></button></footer></aside>
+<script>
+const SPEC = {"titolo": "Ordini clienti", "sottotitolo": "Dicembre 2026 · dati di fantasia", "entita": "ordine", "entita_plurale": "ordini", "azione_dettaglio": "Avanza stato", "campi": [{"nome": "numero", "etichetta": "Numero", "tipo": "testo", "identita": true}, {"nome": "cliente", "etichetta": "Cliente", "tipo": "testo"}, {"nome": "stato", "etichetta": "Stato", "tipo": "stato", "flusso": "Ordine cliente", "filtro": true}, {"nome": "righe", "etichetta": "Righe", "tipo": "intero"}, {"nome": "totale", "etichetta": "Totale", "tipo": "euro"}, {"nome": "consegna", "etichetta": "Consegna promessa", "tipo": "data"}, {"nome": "agente", "etichetta": "Preso da", "tipo": "scelta", "filtro": true}], "kpi": [{"etichetta": "Da evadere", "tipo": "conta", "formato": "intero", "filtro": {"campo": "stato", "in": ["Confermato", "In preparazione"]}}, {"etichetta": "In ritardo", "tipo": "conta_evidenza", "formato": "intero"}, {"etichetta": "Sospesi", "tipo": "conta", "formato": "intero", "filtro": {"campo": "stato", "in": ["Sospeso"]}}, {"etichetta": "Valore da evadere", "tipo": "somma", "campi": ["totale"], "formato": "euro", "filtro": {"campo": "stato", "in": ["Confermato", "In preparazione", "Pronto"]}}], "righe": [{"numero": "OC-2026/412", "cliente": "Edilnova srl", "stato": "Confermato", "righe": 7, "totale": 1300.7, "consegna": "2026-12-20", "agente": "Sara"}, {"numero": "OC-2026/413", "cliente": "Agriturismo Il Poggio", "stato": "Confermato", "righe": 12, "totale": 2067.44, "consegna": "2026-12-20", "agente": "Sara"}, {"numero": "OC-2026/414", "cliente": "Edilnova srl", "stato": "Spedito", "righe": 14, "totale": 1880.29, "consegna": "2026-12-22", "agente": "Sara"}, {"numero": "OC-2026/415", "cliente": "Officina Neri", "stato": "Pronto", "righe": 7, "totale": 968.91, "consegna": "2026-12-16", "agente": "Sara"}, {"numero": "OC-2026/416", "cliente": "Officina Neri", "stato": "Bozza", "righe": 4, "totale": 197.08, "consegna": "2026-12-07", "agente": "Marco"}, {"numero": "OC-2026/417", "cliente": "Impianti Gialli snc", "stato": "Confermato", "righe": 6, "totale": 1456.92, "consegna": "2026-12-04", "agente": "Banco"}, {"numero": "OC-2026/418", "cliente": "Falegnameria Conti", "stato": "Confermato", "righe": 9, "totale": 277.66, "consegna": "2026-12-12", "agente": "Sara"}, {"numero": "OC-2026/419", "cliente": "Edilnova srl", "stato": "Confermato", "righe": 14, "totale": 529.18, "consegna": "2026-12-13", "agente": "Banco"}, {"numero": "OC-2026/420", "cliente": "Bar Centrale", "stato": "Sospeso", "righe": 10, "totale": 898.15, "consegna": "2026-12-04", "agente": "Banco"}, {"numero": "OC-2026/421", "cliente": "Scuola Materna Arcobaleno", "stato": "Spedito", "righe": 8, "totale": 1180.82, "consegna": "2026-12-03", "agente": "Banco"}, {"numero": "OC-2026/422", "cliente": "Studio Tecnico Verdi", "stato": "Annullato", "righe": 6, "totale": 1786.71, "consegna": "2026-12-16", "agente": "Sara"}, {"numero": "OC-2026/423", "cliente": "Impianti Gialli snc", "stato": "Consegnato", "righe": 1, "totale": 522.72, "consegna": "2026-12-17", "agente": "Marco"}, {"numero": "OC-2026/424", "cliente": "Impianti Gialli snc", "stato": "Annullato", "righe": 9, "totale": 2197.21, "consegna": "2026-12-17", "agente": "Marco"}, {"numero": "OC-2026/425", "cliente": "Studio Tecnico Verdi", "stato": "Annullato", "righe": 14, "totale": 654.75, "consegna": "2026-12-12", "agente": "Banco"}, {"numero": "OC-2026/426", "cliente": "Agriturismo Il Poggio", "stato": "Reso", "righe": 4, "totale": 1295.98, "consegna": "2026-12-17", "agente": "Marco"}, {"numero": "OC-2026/427", "cliente": "Condominio Le Querce", "stato": "Consegnato", "righe": 13, "totale": 1900.2, "consegna": "2026-12-07", "agente": "Banco"}, {"numero": "OC-2026/428", "cliente": "Officina Neri", "stato": "Annullato", "righe": 13, "totale": 573.56, "consegna": "2026-12-17", "agente": "Marco"}, {"numero": "OC-2026/429", "cliente": "Agriturismo Il Poggio", "stato": "Annullato", "righe": 1, "totale": 2375.44, "consegna": "2026-12-09", "agente": "Marco"}, {"numero": "OC-2026/430", "cliente": "Bar Centrale", "stato": "In preparazione", "righe": 12, "totale": 1467.34, "consegna": "2026-12-12", "agente": "Marco"}, {"numero": "OC-2026/431", "cliente": "Agriturismo Il Poggio", "stato": "Sospeso", "righe": 2, "totale": 558.73, "consegna": "2026-12-08", "agente": "Marco"}, {"numero": "OC-2026/432", "cliente": "Condominio Le Querce", "stato": "Sospeso", "righe": 4, "totale": 1178.03, "consegna": "2026-12-20", "agente": "Banco"}, {"numero": "OC-2026/433", "cliente": "Scuola Materna Arcobaleno", "stato": "Fatturato", "righe": 6, "totale": 1926.76, "consegna": "2026-12-03", "agente": "Sara"}, {"numero": "OC-2026/434", "cliente": "Studio Tecnico Verdi", "stato": "Pronto", "righe": 13, "totale": 1718.55, "consegna": "2026-12-07", "agente": "Marco"}, {"numero": "OC-2026/435", "cliente": "Impianti Gialli snc", "stato": "Pronto", "righe": 13, "totale": 1539.86, "consegna": "2026-12-03", "agente": "Sara"}, {"numero": "OC-2026/436", "cliente": "Officina Neri", "stato": "Spedito", "righe": 7, "totale": 1793.8, "consegna": "2026-12-03", "agente": "Sara"}, {"numero": "OC-2026/437", "cliente": "Impianti Gialli snc", "stato": "Confermato", "righe": 3, "totale": 103.07, "consegna": "2026-12-19", "agente": "Marco"}, {"numero": "OC-2026/438", "cliente": "Impianti Gialli snc", "stato": "Consegnato", "righe": 14, "totale": 1445.45, "consegna": "2026-12-16", "agente": "Sara"}, {"numero": "OC-2026/439", "cliente": "Agriturismo Il Poggio", "stato": "Confermato", "righe": 9, "totale": 1333.05, "consegna": "2026-12-01", "agente": "Banco"}, {"numero": "OC-2026/440", "cliente": "Studio Tecnico Verdi", "stato": "Consegnato", "righe": 12, "totale": 2243.22, "consegna": "2026-12-14", "agente": "Banco"}, {"numero": "OC-2026/441", "cliente": "Condominio Le Querce", "stato": "Bozza", "righe": 5, "totale": 540.59, "consegna": "2026-12-17", "agente": "Banco"}, {"numero": "OC-2026/442", "cliente": "Falegnameria Conti", "stato": "Sospeso", "righe": 5, "totale": 1323.76, "consegna": "2026-12-05", "agente": "Banco"}, {"numero": "OC-2026/443", "cliente": "Agriturismo Il Poggio", "stato": "Spedito", "righe": 11, "totale": 1415.87, "consegna": "2026-12-17", "agente": "Marco"}], "oggi": "2026-12-08", "evidenza": {"campo": "consegna", "prima_di_oggi": true, "solo_se": {"campo": "stato", "in": ["Confermato", "In preparazione", "Sospeso", "Pronto"]}, "etichetta": "In ritardo"}};
+const TONI = {"Ordine cliente": {"Bozza": "neutro", "Confermato": "informazione", "In preparazione": "informazione", "Sospeso": "attenzione", "Pronto": "informazione", "Spedito": "informazione", "Consegnato": "successo", "Fatturato": "successo", "Annullato": "neutro", "Reso": "attenzione", "Chiuso": "successo"}};
+const euro = new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'});
+const intero = new Intl.NumberFormat('it-IT',{useGrouping:'always'});
+const OGGI = SPEC.oggi ? new Date(SPEC.oggi) : new Date();
+const dec = new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
+const data = new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',year:'numeric'});
+const campi = SPEC.campi, idc = campi.find(c=>c.identita);
+const numerico = t => ['intero','decimale','euro'].includes(t);
+let stato = {q:'', filtri:{}, ord:null, verso:1, sel:-1, evid:false};
+
+function fmt(c, v){ if(v===null||v===undefined||v==='') return '—';
+  if(c.tipo==='euro') return euro.format(v); if(c.tipo==='intero') return intero.format(v);
+  if(c.tipo==='decimale') return dec.format(v); if(c.tipo==='data') return data.format(new Date(v)); return String(v); }
+function cella(c, r, semplice){ const v=r[c.nome];
+  if(c.tipo==='stato'){ const t=(TONI[c.flusso]||{})[v]||'neutro'; return `<span class="st" style="background:var(--${t});color:var(--${t}-t)">${esc(v)}</span>`; }
+  const ev=SPEC.evidenza; const testo=esc(fmt(c,v));
+  if(ev && c.nome===ev.campo && evidenziata(r)) return `<span class="ev" title="${esc(ev.etichetta)}">${testo}</span>`;
+  return c.identita&&!semplice?`<a href="#${encodeURIComponent(r[idc.nome])}">${testo}</a>`:testo; }
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function evidenziata(r){const ev=SPEC.evidenza; if(!ev) return false;
+  if(ev.solo_se && !passa(r, ev.solo_se)) return false;
+  if(ev.prima_di_oggi) return new Date(r[ev.campo]) < OGGI;
+  return r[ev.campo] <= r[ev.minore_o_uguale];}
+function passa(r, f){ return !f || (f.in||[]).includes(r[f.campo]); }
+
+function righe(){ const q=stato.q.toLowerCase();
+  let out=SPEC.righe.filter(r=>(!q||campi.some(c=>String(r[c.nome]??'').toLowerCase().includes(q)))
+    && Object.entries(stato.filtri).every(([k,v])=>!v||r[k]===v) && (!stato.evid||evidenziata(r)));
+  if(stato.ord){ const c=campi.find(x=>x.nome===stato.ord);
+    out=[...out].sort((a,b)=>{const x=a[c.nome],y=b[c.nome]; return (numerico(c.tipo)?x-y:String(x).localeCompare(String(y),'it'))*stato.verso;}); }
+  return out; }
+
+function kpi(){ const el=document.getElementById('kpi'); el.innerHTML='';
+  (SPEC.kpi||[]).forEach(k=>{ const rs=SPEC.righe.filter(r=>passa(r,k.filtro)); let v;
+    if(k.tipo==='conta') v=rs.length; else if(k.tipo==='conta_evidenza') v=rs.filter(evidenziata).length;
+    else if(k.tipo==='somma') v=rs.reduce((s,r)=>s+(+r[k.campi[0]]||0),0);
+    else if(k.tipo==='somma_prodotto') v=rs.reduce((s,r)=>s+(+r[k.campi[0]]||0)*(+r[k.campi[1]]||0),0);
+    const b=document.createElement('button'); b.type='button';
+    b.innerHTML=`<div class="e">${esc(k.etichetta)}</div><div class="v">${k.formato==='euro'?euro.format(v):intero.format(v)}</div>`;
+    b.onclick=()=>{ if(k.tipo==='conta_evidenza'){stato.evid=!stato.evid;} else if(k.filtro){stato.filtri[k.filtro.campo]=k.filtro.in.length===1?k.filtro.in[0]:'';} disegna(); };
+    el.appendChild(b); }); }
+
+function filtri(){ const el=document.getElementById('filtri'); el.innerHTML='';
+  campi.filter(c=>c.filtro).forEach(c=>{ const vals=[...new Set(SPEC.righe.map(r=>r[c.nome]))].sort((a,b)=>String(a).localeCompare(String(b),'it'));
+    const s=document.createElement('select'); s.setAttribute('aria-label',c.etichetta);
+    s.innerHTML=`<option value="">${esc(c.etichetta)}: tutti</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');
+    s.value=stato.filtri[c.nome]||''; s.onchange=()=>{stato.filtri[c.nome]=s.value; disegna();}; el.appendChild(s); }); }
+
+function attivi(){ const el=document.getElementById('attivi'); el.innerHTML='';
+  const voci=Object.entries(stato.filtri).filter(([,v])=>v).map(([k,v])=>[campi.find(c=>c.nome===k).etichetta+': '+v,()=>{stato.filtri[k]='';}]);
+  if(stato.evid) voci.push([SPEC.evidenza.etichetta,()=>{stato.evid=false;}]);
+  voci.forEach(([t,f])=>{const s=document.createElement('span'); s.className='attivo'; s.innerHTML=`${esc(t)}<button type="button" aria-label="Togli filtro ${esc(t)}">×</button>`; s.querySelector('button').onclick=()=>{f();disegna();}; el.appendChild(s);}); }
+
+function disegna(){ filtri(); attivi();
+  const vis=campi.filter(c=>!c.nascosto_in_tabella);
+  document.getElementById('intestazione').innerHTML=vis.map(c=>`<th class="${numerico(c.tipo)?'n':''}" aria-sort="${stato.ord===c.nome?(stato.verso>0?'ascending':'descending'):'none'}"><button type="button" data-c="${c.nome}">${esc(c.etichetta)}${stato.ord===c.nome?(stato.verso>0?' ↑':' ↓'):''}</button></th>`).join('');
+  document.querySelectorAll('th button').forEach(b=>b.onclick=()=>{const n=b.dataset.c; stato.verso=stato.ord===n?-stato.verso:1; stato.ord=n; disegna();});
+  const rs=righe(); window._rs=rs;
+  document.getElementById('corpo').innerHTML=rs.map((r,i)=>`<tr data-i="${i}" aria-selected="${i===stato.sel}">${vis.map(c=>`<td class="${numerico(c.tipo)?'n':''}">${cella(c,r)}</td>`).join('')}</tr>`).join('');
+  document.querySelectorAll('tbody tr').forEach(tr=>tr.onclick=e=>{e.preventDefault(); apri(+tr.dataset.i);});
+  const n=rs.length, tot=SPEC.righe.length;
+  document.getElementById('conta').textContent = n===tot ? `${intero.format(tot)} ${tot===1?SPEC.entita:SPEC.entita_plurale||SPEC.entita}` : `${intero.format(n)} di ${intero.format(tot)}`;
+  const v=document.getElementById('vuoto'); v.hidden=n>0; v.textContent = n? '' : `Nessun ${SPEC.entita} con questi criteri. Togli un filtro o cambia la ricerca.`; }
+
+function apri(i){ const r=window._rs[i]; if(!r) return; stato.sel=i;
+  document.querySelectorAll('tbody tr').forEach(tr=>tr.setAttribute('aria-selected', +tr.dataset.i===i));
+  document.getElementById('ptitolo').textContent=fmt(idc,r[idc.nome]);
+  document.getElementById('pdati').innerHTML=campi.map(c=>`<dt>${esc(c.etichetta)}</dt><dd>${cella(c,r,true)}</dd>`).join('');
+  document.getElementById('pazione').textContent=SPEC.azione_dettaglio||'Apri';
+  const p=document.getElementById('pannello'); p.classList.add('aperto'); p.setAttribute('aria-hidden','false'); document.getElementById('chiudi').focus(); }
+function chiudi(){ const p=document.getElementById('pannello'); p.classList.remove('aperto'); p.setAttribute('aria-hidden','true'); }
+
+function esporta(){ const rs=righe(); const q=v=>{const s=String(v??''); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  const num=(c,v)=>numerico(c.tipo)&&v!==''&&v!=null?String(v).replace('.',','):v;
+  const testo='﻿'+[campi.map(c=>q(c.etichetta)).join(';'),...rs.map(r=>campi.map(c=>q(num(c,r[c.nome]))).join(';'))].join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([testo],{type:'text/csv;charset=utf-8'}));
+  a.download=`${SPEC.titolo.toLowerCase().replace(/\s+/g,'-')}-${new Date().toISOString().slice(0,10)}.csv`; a.click(); }
+
+document.getElementById('cerca').oninput=e=>{stato.q=e.target.value; stato.sel=-1; disegna();};
+document.getElementById('chiudi').onclick=chiudi; document.getElementById('esporta').onclick=esporta;
+document.addEventListener('keydown',e=>{ const inCampo=['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName);
+  if(e.key==='Escape'){chiudi(); if(inCampo) document.activeElement.blur(); return;}
+  if(inCampo) return;
+  if(e.key==='/'){e.preventDefault(); document.getElementById('cerca').focus();}
+  else if(e.key==='j'||e.key==='k'){ const n=window._rs.length; if(!n) return; stato.sel=Math.max(0,Math.min(n-1,stato.sel+(e.key==='j'?1:-1)));
+    document.querySelectorAll('tbody tr').forEach(tr=>tr.setAttribute('aria-selected', +tr.dataset.i===stato.sel));
+    document.querySelector(`tbody tr[data-i="${stato.sel}"]`)?.scrollIntoView({block:'nearest'}); }
+  else if(e.key==='Enter' && stato.sel>=0) apri(stato.sel); });
+kpi(); disegna();
+// collegamento diretto: #<identità> apre il dettaglio
+function daHash(){ const id=decodeURIComponent(location.hash.slice(1)); if(!id) return; const i=window._rs.findIndex(r=>String(r[idc.nome])===id); if(i>=0) apri(i); }
+window.addEventListener('hashchange',daHash); daHash();
+</script></body></html>
